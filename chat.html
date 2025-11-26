@@ -1,0 +1,57 @@
+<template x-if="accessToken">
+<div class="flex flex-col h-full bg-neutral-850 border border-neutral-700 overflow-hidden">
+
+<div class="px-4 py-2 bg-neutral-800 border-b border-neutral-700 text-xs flex justify-between">
+<div>
+<span class="font-semibold text-neutral-300">User:</span>
+<span x-text="userId" class="text-neutral-100"></span>
+</div>
+<div>
+<span class="font-semibold text-neutral-300">Room:</span>
+<span x-text="roomId || 'Not selected'" class="text-neutral-100"></span>
+</div>
+</div>
+
+<div id="messages" class="flex-1 overflow-y-auto mb-4 p-3 bg-neutral-900">
+
+<template x-for="msg in messages" :key="msg.id">
+<div class="mb-3 p-2 rounded bg-neutral-800 border border-neutral-700 relative">
+
+<div class="flex justify-between">
+<div class="text-sm">
+<strong class="text-neutral-300" x-text="msg.sender === userId ? 'You' : msg.sender.split(':')[0].substring(1) + ':'"></strong>
+<span x-text="msg.body" class="ml-2 text-neutral-100"></span>
+<span x-show="msg.edited" class="text-[11px] text-neutral-500 ml-1">(edited)</span>
+</div>
+
+<template x-if="msg.sender === userId">
+<div class="flex space-x-2 text-[11px]">
+<button @click="startEdit(msg.id, msg.body)" class="text-indigo-400 hover:text-indigo-300">Edit</button>
+<button @click="deleteMessage(msg.id)" class="text-red-400 hover:text-red-300">Delete</button>
+</div>
+</template>
+</div>
+
+<div x-show="editMode === msg.id" class="mt-2">
+<textarea x-model="editText" @keyup.enter="saveEdit(msg.id)" @keyup.escape="cancelEdit()" class="w-full p-2 border border-neutral-700 bg-neutral-900 text-neutral-100 text-xs rounded resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500" rows="2"></textarea>
+<div class="flex space-x-2 mt-2">
+<button @click="saveEdit(msg.id)" class="bg-emerald-600 text-white px-3 py-1 rounded hover:bg-emerald-500 text-xs">Save</button>
+<button @click="cancelEdit()" class="bg-neutral-700 text-white px-3 py-1 rounded hover:bg-neutral-600 text-xs">Cancel</button>
+</div>
+</div>
+
+</div>
+</template>
+
+</div>
+
+<div class="border-t border-neutral-700 px-4 py-3 bg-neutral-850">
+<textarea x-model="newMessage" placeholder="Type message..." class="message-input border border-neutral-700 bg-neutral-900 text-neutral-100 placeholder-neutral-500 p-3 w-full rounded mb-2 focus:ring-2 focus:ring-indigo-500"></textarea>
+
+<button @click="sendMessage()" class="w-full bg-indigo-600 text-white text-sm font-semibold py-2 rounded hover:bg-indigo-500 transition">
+Send
+</button>
+</div>
+
+</div>
+</template>

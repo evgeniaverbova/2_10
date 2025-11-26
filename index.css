@@ -1,0 +1,24 @@
+html, body {
+height: 100%;
+margin: 0;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-shell {
+min-height: 85vh;
+margin: 24px;
+}
+
+#login-container > * {
+margin-left: auto;
+margin-right: auto;
+}
+
+.room-list-scroll {
+max-height: 60vh;
+overflow-y: auto;
+}
+
+.message-input {
+min-height: 80px;
+}
